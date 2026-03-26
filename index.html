@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Observability Tools Compared: Langfuse vs MLflow vs Helicone (2026)</title>
+  <meta name="description" content="Compare top LLM observability tools in 2026: Langfuse (24k stars), MLflow (25k), Helicone (5k). Complete comparison for production AI monitoring.">
+  <meta name="keywords" content="llm observability, langfuse, mlflow, helicone, ai monitoring, llm tracing, ai observability 2026">
+  <link rel="canonical" href="https://yan-labs.github.io/llm-observability/">
+  <style>
+    :root { --primary: #8b5cf6; --secondary: #10b981; --dark: #0f172a; --light: #f8fafc; --gray: #64748b; --border: #e2e8f0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--dark); background: var(--light); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    header { background: white; border-bottom: 1px solid var(--border); padding: 20px 0; position: sticky; top: 0; z-index: 100; }
+    header .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    nav a { color: var(--gray); text-decoration: none; margin-left: 24px; font-size: 0.9rem; }
+    .hero { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: white; padding: 80px 0; text-align: center; }
+    .hero h1 { font-size: 2.75rem; font-weight: 800; margin-bottom: 20px; }
+    .hero h1 span { background: linear-gradient(90deg, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.25rem; color: #c7d2fe; max-width: 700px; margin: 0 auto 32px; }
+    .stars-badge { display: inline-flex; align-items: center; background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 24px; font-weight: 600; }
+    .stars-badge svg { width: 20px; height: 20px; fill: #fbbf24; margin-right: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 48px; }
+    .stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; }
+    .stat-number { font-size: 2rem; font-weight: 700; color: var(--secondary); }
+    .stat-label { color: #c7d2fe; font-size: 0.9rem; }
+    section { padding: 80px 0; }
+    .section-title { font-size: 2.25rem; font-weight: 700; text-align: center; margin-bottom: 16px; }
+    .section-desc { text-align: center; color: var(--gray); max-width: 600px; margin: 0 auto 48px; }
+    .comparison-table { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .comparison-table table { width: 100%; border-collapse: collapse; }
+    .comparison-table th, .comparison-table td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+    .comparison-table th { background: #f8fafc; font-weight: 600; font-size: 0.9rem; }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .check { color: #10b981; }
+    .tool-name { font-weight: 600; display: flex; align-items: center; gap: 12px; }
+    .tool-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: white; }
+    .langfuse-icon { background: #8b5cf6; }
+    .mlflow-icon { background: #0194e7; }
+    .helicone-icon { background: #10b981; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .feature-card { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .feature-icon { width: 48px; height: 48px; border-radius: 12px; background: #f3e8ff; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 1.5rem; }
+    .feature-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .feature-card p { color: var(--gray); }
+    .faq-item { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .faq-question { font-weight: 600; font-size: 1.1rem; margin-bottom: 12px; }
+    .faq-answer { color: var(--gray); }
+    .cta { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; text-align: center; padding: 80px 0; }
+    .cta h2 { font-size: 2.5rem; margin-bottom: 16px; }
+    .cta p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 32px; }
+    .btn { display: inline-block; padding: 16px 32px; background: white; color: var(--primary); text-decoration: none; border-radius: 12px; font-weight: 600; }
+    footer { background: var(--dark); color: #94a3b8; padding: 40px 0; text-align: center; }
+    footer a { color: white; }
+    @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .stats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">📊 LLM Observability</div>
+      <nav><a href="#comparison">Comparison</a><a href="#features">Use Cases</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>LLM Observability Tools<br><span>Monitor & Optimize</span></h1>
+      <p>Compare Langfuse, MLflow, Helicone and more. Monitor your AI applications in production.</p>
+      <div class="stars-badge"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>54,000+ stars across tools</span></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-number">3+</div><div class="stat-label">Tools Compared</div></div>
+        <div class="stat"><div class="stat-number">54k+</div><div class="stat-label">Total Stars</div></div>
+        <div class="stat"><div class="stat-number">Free</div><div class="stat-label">Open Source Options</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison">
+    <div class="container">
+      <h2 class="section-title">LLM Observability Tools Comparison</h2>
+      <p class="section-desc">Side-by-side comparison for production AI monitoring</p>
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th><div class="tool-name"><span class="tool-icon langfuse-icon">L</span>Langfuse</div></th>
+              <th><div class="tool-name"><span class="tool-icon mlflow-icon">M</span>MLflow</div></th>
+              <th><div class="tool-name"><span class="tool-icon helicone-icon">H</span>Helicone</div></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stars</strong></td><td>23,799 ⭐</td><td>24,958 ⭐</td><td>5,340 ⭐</td></tr>
+            <tr><td><strong>Type</strong></td><td>Full platform</td><td>ML platform</td><td>Proxy layer</td></tr>
+            <tr><td><strong>Open Source</strong></td><td class="check">✓ Yes</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td></tr>
+            <tr><td><strong>Cloud</strong></td><td class="check">✓ Free tier</td><td class="check">✓ Managed</td><td class="check">✓ Yes</td></tr>
+            <tr><td><strong>Tracing</strong></td><td class="check">✓ Native</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td></tr>
+            <tr><td><strong>Cost Monitoring</strong></td><td class="check">✓ Yes</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td></tr>
+            <tr><td><strong>Prompt Mgmt</strong></td><td class="check">✓ Yes</td><td>Limited</td><td>⚠️ Via prompt</td></tr>
+            <tr><td><strong>Best For</strong></td><td>LLM apps</td><td>Full ML lifecycle</td><td>API proxy users</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Why Use LLM Observability?</h2>
+      <p class="section-desc">Monitor, debug, and optimize your AI applications</p>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon">🔍</div><h3>Request Tracing</h3><p>Track every LLM request end-to-end. See latency, tokens, costs, and errors.</p></div>
+        <div class="feature-card"><div class="feature-icon">💰</div><h3>Cost Monitoring</h3><p>Track spending across models. Set budgets and alerts for API usage.</p></div>
+        <div class="feature-card"><div class="feature-icon">📈</div><h3>Performance Analytics</h3><p>Monitor latency, throughput, and quality. Identify bottlenecks.</p></div>
+        <div class="feature-card"><div class="feature-icon">🧪</div><h3>Prompt Experimentation</h3><p>Test and compare prompts. A/B test model outputs.</p></div>
+        <div class="feature-card"><div class="feature-icon">🐛</div><h3>Error Debugging</h3><p>Debug failures with full context. Reproduce issues easily.</p></div>
+        <div class="feature-card"><div class="feature-icon">📊</div><h3>Quality Metrics</h3><p>Track accuracy, relevance, and user feedback scores.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <div class="faq-question">Which tool is best for LLM apps?</div>
+        <div class="faq-answer"><strong>Langfuse</strong> is purpose-built for LLM applications with native prompt management. <strong>MLflow</strong> is better for full ML lifecycle. <strong>Helicone</strong> works as a proxy layer.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Are these tools free?</div>
+        <div class="faq-answer">All three offer open source versions: Langfuse (Apache 2.0), MLflow (Apache 2.0), Helicone (AGPL). Cloud tiers have free tiers.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do I need observability for development?</div>
+        <div class="faq-answer">For production, yes. You need to track costs, latency, errors, and quality. For development, logging is often enough.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Start Monitoring Your LLMs</h2>
+      <p>Choose the right observability platform for your production AI.</p>
+      <a href="https://github.com/langfuse/langfuse" target="_blank" class="btn">Get Started with Langfuse →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Data updated March 2026. Stars from GitHub.</p>
+      <p>Built by <a href="https://yan-labs.github.io/">yan-labs</a> | <a href="https://github.com/yan-labs/llm-observability">Source</a></p>
+    </div>
+  </footer>
+</body>
+</html>
